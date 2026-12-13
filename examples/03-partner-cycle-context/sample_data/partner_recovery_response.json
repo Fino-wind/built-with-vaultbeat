@@ -1,0 +1,20 @@
+{
+  "owner": "partner",
+  "sleep_nights": {
+    "requested_nights": 7,
+    "recorded_nights": 6,
+    "missing_dates": ["2026-12-06"],
+    "nights": [
+      {"date": "2026-12-10", "asleep_minutes": 392, "deep_minutes": 68, "rem_minutes": 92},
+      {"date": "2026-12-09", "asleep_minutes": 405, "deep_minutes": 74, "rem_minutes": 98},
+      {"date": "2026-12-08", "asleep_minutes": 438, "deep_minutes": 82, "rem_minutes": 106},
+      {"date": "2026-12-07", "asleep_minutes": 452, "deep_minutes": 86, "rem_minutes": 110},
+      {"date": "2026-12-05", "asleep_minutes": 465, "deep_minutes": 91, "rem_minutes": 115},
+      {"date": "2026-12-04", "asleep_minutes": 470, "deep_minutes": 90, "rem_minutes": 112}
+    ]
+  },
+  "metrics_14d": {
+    "resting_hr": {"baseline_avg_bpm": 61.2, "recent_3d_avg_bpm": 64.8, "days_with_data": 13},
+    "hrv_sdnn": {"baseline_avg_ms": 54.0, "recent_3d_avg_ms": 44.5, "days_with_data": 13}
+  }
+}

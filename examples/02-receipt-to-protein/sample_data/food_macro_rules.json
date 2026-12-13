@@ -1,0 +1,34 @@
+{
+  "greek yogurt parfait": {
+    "meal": "breakfast",
+    "portion": "1 cup",
+    "kcal": 200,
+    "proteinGrams": 20,
+    "carbGrams": 22,
+    "fatGrams": 4
+  },
+  "grilled chicken rice bowl": {
+    "meal": "lunch",
+    "portion": "1 bowl",
+    "kcal": 620,
+    "proteinGrams": 44,
+    "carbGrams": 68,
+    "fatGrams": 16
+  },
+  "whey isolate shake": {
+    "meal": "snack",
+    "portion": "1 scoop (35g)",
+    "kcal": 130,
+    "proteinGrams": 30,
+    "carbGrams": 2,
+    "fatGrams": 1
+  },
+  "salmon avocado bowl": {
+    "meal": "dinner",
+    "portion": "1 bowl",
+    "kcal": 690,
+    "proteinGrams": 38,
+    "carbGrams": 58,
+    "fatGrams": 28
+  }
+}

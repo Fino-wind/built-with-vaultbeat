@@ -1,0 +1,11 @@
+[project]
+name = "built-with-vaultbeat"
+version = "0.1.0"
+description = "Open-source autonomous AI agent workflows built on top of Vaultbeat's end-to-end encrypted Apple Health MCP server."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

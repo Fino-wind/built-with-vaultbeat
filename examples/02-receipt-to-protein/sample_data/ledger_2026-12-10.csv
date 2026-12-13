@@ -1,0 +1,7 @@
+date,time,category,merchant,item,amount_usd
+2026-12-10,08:10,food,Corner Cafe,Greek Yogurt Parfait,5.50
+2026-12-10,08:35,transit,Metro Transit,Subway Fare,2.90
+2026-12-10,12:30,food,Green Bowl Kitchen,Grilled Chicken Rice Bowl,13.80
+2026-12-10,15:00,gear,TechMart,USB-C Cable,14.00
+2026-12-10,18:45,supplement,Gym Bar,Whey Isolate Shake,4.50
+2026-12-10,19:40,food,Harbor Poke,Salmon Avocado Bowl,16.20

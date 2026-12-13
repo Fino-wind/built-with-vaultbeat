@@ -1,0 +1,19 @@
+{
+  "owner": "partner",
+  "as_of_date": "2026-12-10",
+  "average_cycle_length_days": 28,
+  "last_period_start": "2026-11-14",
+  "predicted_next_period_start": "2026-12-12",
+  "days_until_predicted_start": 2,
+  "recent_flow_samples": [
+    {"date": "2026-11-14", "flow": "medium"},
+    {"date": "2026-11-15", "flow": "heavy"},
+    {"date": "2026-11-16", "flow": "medium"},
+    {"date": "2026-11-17", "flow": "light"},
+    {"date": "2026-11-18", "flow": "light"}
+  ],
+  "coverage": {
+    "recorded_cycles": 4,
+    "window_days": 90
+  }
+}

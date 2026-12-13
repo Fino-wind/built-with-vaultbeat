@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-10",
+  "existing_food_items": [
+    {
+      "meal": "breakfast",
+      "food": "Greek yogurt cup"
+    }
+  ],
+  "open_symptoms": [
+    {
+      "entry_id": "sym_20261210_headache_01",
+      "symptom_type": "headache",
+      "severity": "mild",
+      "onset_at": "2026-12-10T14:20:00-05:00",
+      "end_at": null
+    }
+  ],
+  "existing_exercises": []
+}
