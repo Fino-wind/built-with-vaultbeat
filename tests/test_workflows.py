@@ -156,16 +156,42 @@ def test_run_all_demos_runner() -> None:
         _assert_mcp_calls_valid(res["mcp_calls"])
 
 
+BINARY_ASSET_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico"}
+
+
 def test_public_repo_sanitized_no_cjk_or_secrets() -> None:
     cjk_re = re.compile(r"[\u4e00-\u9fff]")
     pem_marker = "BEGIN " + "PRIVATE KEY"
     secret_re = re.compile(rf"(sk-[A-Za-z0-9]{{20,}}|ghp_[A-Za-z0-9]{{20,}}|{pem_marker})")
+    skip_dirs = {".git", "__pycache__", ".pytest_cache", ".venv"}
     for path in REPO_ROOT.rglob("*"):
-        if not path.is_file() or ".git" in path.parts or "__pycache__" in path.parts or ".pytest_cache" in path.parts:
+        if not path.is_file() or any(part in skip_dirs for part in path.parts):
+            continue
+        if path.suffix.lower() in BINARY_ASSET_SUFFIXES:
             continue
         text = path.read_text(encoding="utf-8")
         assert not cjk_re.search(text), f"CJK character found in public showcase file: {path}"
         assert not secret_re.search(text), f"Possible secret found in: {path}"
+
+
+def test_readme_visual_demo_assets_exist_and_are_valid_png() -> None:
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "https://vaultbeat.app/showcase" in readme
+    assert "https://vaultbeat.app/connect/claude" in readme
+
+    for rel_asset in (
+        "assets/demo-nightly-dream-logger.png",
+        "assets/demo-receipt-to-protein.png",
+    ):
+        assert rel_asset in readme, f"README missing visual demo reference: {rel_asset}"
+        asset_path = REPO_ROOT / rel_asset
+        assert asset_path.is_file(), f"Missing visual demo asset: {asset_path}"
+        header = asset_path.read_bytes()[:24]
+        assert header[:8] == b"\x89PNG\r\n\x1a\n", f"Invalid PNG header: {asset_path}"
+        width = int.from_bytes(header[16:20], "big")
+        height = int.from_bytes(header[20:24], "big")
+        assert width == 1200, f"Expected 1200px wide PNG, got {width}px for {asset_path}"
+        assert height >= 400, f"Unexpected PNG height {height}px for {asset_path}"
 
 
 def test_nightly_dream_logger_creates_new_symptom_when_none_open(tmp_path: Path) -> None:

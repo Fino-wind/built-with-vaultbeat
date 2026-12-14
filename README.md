@@ -2,7 +2,23 @@
 
 Real autonomous AI agent workflows built on [Vaultbeat](https://vaultbeat.app) and [`vaultbeat-apple-health`](https://github.com/Fino-wind/vaultbeat-apple-health), the end-to-end encrypted Apple Health MCP server.
 
-Interactive web walkthrough: **[vaultbeat.app/showcase](https://vaultbeat.app/showcase)**
+Interactive web walkthrough: **[vaultbeat.app/showcase](https://vaultbeat.app/showcase)** · Claude setup guide: **[vaultbeat.app/connect/claude](https://vaultbeat.app/connect/claude)**
+
+## Live synthetic dry-run previews
+
+### 1. Nightly Dream Health Logger (`examples/01-nightly-dream-logger`)
+
+Reads synthetic daily chat transcripts and message digests (`Alex & Sam`), decrypts existing Vaultbeat state locally (`Curve25519 + AES-256-GCM`, zero server plaintext), skips already-logged duplicates, and emits exact idempotent `vaultbeat-apple-health@0.9.4` writes (`update_symptom`, `log_state_of_mind`, `log_food_append`, `log_strength_append`, `log_note_append`).
+
+![Terminal dry-run of 01-nightly-dream-logger turning synthetic Alex and Sam daily chat logs into six idempotent Vaultbeat MCP 0.9.4 tool calls with local E2EE decryption and zero server plaintext](assets/demo-nightly-dream-logger.png)
+
+### 2. Receipt-to-Protein Nutrition Bridge (`examples/02-receipt-to-protein`)
+
+Filters non-food rows (`Subway Fare`, `USB-C Cable`) out of a personal spending CSV, maps meals to structured macros, emits a batched `log_food_batch(mode="append", compact=True)` call, and flags the remaining `8.0g` training-day protein gap against Apple Health workouts (`get_strength_log`).
+
+![Terminal dry-run of 02-receipt-to-protein filtering non-food ledger expenses, batching four meals via log_food_batch, and computing the remaining 8.0g training-day protein gap against Apple Health workouts](assets/demo-receipt-to-protein.png)
+
+> Try both pipelines (plus encrypted partner cycle context) locally in 60 seconds with `python3 scripts/run_all_demos.py`, explore the web walkthrough at [vaultbeat.app/showcase](https://vaultbeat.app/showcase), or connect Claude in 2 minutes at [vaultbeat.app/connect/claude](https://vaultbeat.app/connect/claude).
 
 ```
 iPhone (HealthKit + E2EE) ──▶ Ciphertext-Only Relay ──▶ Local MCP Server (Your Key)
